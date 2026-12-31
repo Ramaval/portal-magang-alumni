@@ -2,30 +2,26 @@
 
 namespace App\Models;
 
-
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-
     use HasFactory, Notifiable;
 
-    
     protected $fillable = [
         'name',
         'email',
         'password',
-        'role'
+        'role',
     ];
 
-   
     protected $hidden = [
         'password',
         'remember_token',
     ];
-
 
     protected function casts(): array
     {
@@ -35,12 +31,13 @@ class User extends Authenticatable
         ];
     }
 
-    public function perusahaan(){
-        return $this->hasOne(perusahaan::class);
+    public function perusahaan(): HasOne
+    {
+        return $this->hasOne(Perusahaan::class);
     }
 
-    public function pelamar(){
-
-        return $this->hasOne(pelamar::class);
+    public function pelamar(): HasOne
+    {
+        return $this->hasOne(Pelamar::class);
     }
 }

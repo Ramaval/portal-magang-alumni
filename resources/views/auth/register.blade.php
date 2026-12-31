@@ -1,98 +1,104 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <title>daftar - portal magang</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar - Portal Magang & Alumni</title>
 </head>
 <body>
-    <h1>daftar akun</h1>
+    <h1>Daftar Akun</h1>
 
     @if ($errors->any())
-     <div style="color: red;"> 
-        <ul>
-            @foreach( $errors->all() as $error)
-                <li>{{$error}}</li>
-            @endforeach
-        </ul>
-     </div>
-     @endif
+        <div style="color: red;">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
-     <form action="{{ route('register')}}" method="POST">
+    <form action="{{ route('register') }}" method="POST">
         @csrf
 
         <div>
-            <label for="">Nama lengkap</label>
-            <input type="text" name="name" value="{{old('name')}}" required>
-
+            <label>Nama Lengkap</label>
+            <input type="text" name="name" value="{{ old('name') }}" required>
         </div>
 
         <div>
-            <label for="">Email</label>
-            <input type="email" name="email" value="{{ old('email')}}" required>
+            <label>Email</label>
+            <input type="email" name="email" value="{{ old('email') }}" required>
         </div>
 
         <div>
-            <label for="">Role</label>
-                <select name="role" id="role" required>
-                <option value="pelamar" {{old('role','pelamar') === 'pelamar' ? 'selected' :''}}>Pelamar</option>
-                <option value="perusahaan" {{old('role') === 'perusahaan' ? 'selected' : '' }}>Perusahaan</option>
+            <label>Role</label>
+            <select name="role" id="role" required>
+                <option value="pelamar" @selected(old('role', 'pelamar') === 'pelamar')>Pelamar</option>
+                <option value="perusahaan" @selected(old('role') === 'perusahaan')>Perusahaan</option>
             </select>
         </div>
 
         <div id="field-pelamar">
-
             <div>
-
-            <label for="">Nim</label>
-            <input type="text" name="nim" value="{{ old('nim') }}">
-
+                <label>NIM</label>
+                <input type="text" name="nim" value="{{ old('nim') }}">
             </div>
 
             <div>
-
-            <label for="">Program studi</label>
-            <input type="text" name="program_studi" value="{{ old('program_studi') }}">
-
+                <label>Program Studi</label>
+                <input type="text" name="program_studi" value="{{ old('program_studi') }}">
             </div>
 
+            <div>
+                <label>Status</label>
+                <select name="status">
+                    <option value="mahasiswa" @selected(old('status', 'mahasiswa') === 'mahasiswa')>Mahasiswa</option>
+                    <option value="alumni" @selected(old('status') === 'alumni')>Alumni</option>
+                </select>
+            </div>
         </div>
 
         <div id="field-perusahaan" style="display: none;">
+            <div>
+                <label>Nama Perusahaan</label>
+                <input type="text" name="nama_perusahaan" value="{{ old('nama_perusahaan') }}">
+            </div>
 
-            <label for="">Nama perusahaan</label>
-            <input type="text" name="nama_perusahaan" value="{{ old('nama_perusahaan') }}">
-
+            <div>
+                <label>Bidang Perusahaan</label>
+                <input type="text" name="bidang" value="{{ old('bidang') }}">
+            </div>
         </div>
 
         <div>
-            <label for="">password</label>
+            <label>Password</label>
             <input type="password" name="password" required>
         </div>
 
         <div>
-            <label for="">konfirmasi</label>
+            <label>Konfirmasi Password</label>
             <input type="password" name="password_confirmation" required>
         </div>
 
-        <button type="submit">
-            Daftar
-        </button>
-     </form>
+        <button type="submit">Daftar</button>
+    </form>
 
-     <p>sudah punya akun? <a href="{{route('login')}}">Login</a></p>
+    <p>Sudah punya akun? <a href="{{ route('login') }}">Login</a></p>
 
-     <script>
+    <script>
         const roleSelect = document.getElementById('role');
         const pelamarBox = document.getElementById('field-pelamar');
         const perusahaanBox = document.getElementById('field-perusahaan');
 
-        function toggleRoleFields(){
+        function toggleRoleFields() {
             const isPerusahaan = roleSelect.value === 'perusahaan';
             perusahaanBox.style.display = isPerusahaan ? 'block' : 'none';
             pelamarBox.style.display = isPerusahaan ? 'none' : 'block';
         }
 
-        roleSelect.addEventListener('change',toggleRoleFields);
+        roleSelect.addEventListener('change', toggleRoleFields);
         toggleRoleFields();
-     </script>
+    </script>
 </body>
 </html>
