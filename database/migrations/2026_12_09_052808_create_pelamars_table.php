@@ -19,6 +19,7 @@ return new class extends Migration
             $table->unsignedSmallInteger('angkatan')->nullable();
             $table->string('status',20)->default('mahasiswa');
             $table->string('telepon',20)->nullable();
+            $table->text('bio')->nullable();
             $table->timestamps();
         });
     }

@@ -28,7 +28,7 @@ return new class extends Migration
         });
 
         Schema::create('lowongan_keahlian',function(Blueprint $table){
-            $table->foreignId('lowongan_id')->constrained('lowongans')->cascadeonDelete();
+            $table->foreignId('lowongan_id')->constrained('lowongans')->cascadeOnDelete();
             $table->foreignId('keahlian_id')->constrained('keahlians')->cascadeOnDelete();
             $table->primary(['lowongan_id', 'keahlian_id']);
         });
@@ -39,7 +39,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        schema::dropIfexists('lowongans_keahlian');
+        Schema::dropIfExists('lowongan_keahlian');
         Schema::dropIfExists('lowongans');
     }
 };

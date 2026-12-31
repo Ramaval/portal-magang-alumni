@@ -1,32 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login-portal magang</title>
+    <title>Login - Portal Magang & Alumni</title>
 </head>
 <body>
     <h1>Login</h1>
 
     @if ($errors->any())
-        <div style="color :red;">{{$errors->first()}}</div>
+        <div style="color: red;">{{ $errors->first() }}</div>
     @endif
 
-    <form method="POST" action="{{route('login')}}">
+    <form method="POST" action="{{ route('login') }}">
         @csrf
         <div>
-            <lable>Email</lable>
-            <input type="email" name="email" value="{{old('email')}}" required>
+            <label>Email</label>
+            <input type="email" name="email" value="{{ old('email') }}" required>
         </div>
         <div>
-            <lable>password</lable>
+            <label>Password</label>
             <input type="password" name="password" required>
         </div>
         <div>
-            <button type="submit">masuk</button>
+            <label>
+                <input type="checkbox" name="remember"> Ingat saya
+            </label>
+        </div>
+        <div>
+            <button type="submit">Masuk</button>
         </div>
     </form>
 
-    <p>Belum punya akun <a href="{{route('register')}}">daftar</a></p>
+    <p>Belum punya akun? <a href="{{ route('register') }}">Daftar</a></p>
 </body>
 </html>
